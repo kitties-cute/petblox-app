@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PetBlox – Page not found</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"GN Medium"; font-weight:500; src:local("Gotham Narrow Medium"),local("GothamNarrow-Medium"),local("Gotham Narrow Medium Regular")}
+:root{
+  --bg:#f1f1f1; --tile:#fff; --ink:#111; --muted:#c9c9c9; --blue:#00a2ff; --poly1:rgba(255,255,255,.75); --poly2:rgba(0,0,0,.035); color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#1b1c1f; --tile:#26282c; --ink:#f2f2f2; --muted:#6d7077; --poly1:rgba(255,255,255,.04); --poly2:rgba(0,0,0,.25); color-scheme:dark;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%; margin:0; overflow:hidden; background:var(--bg)}
+body{font-family:"GN Medium","Gotham Narrow Medium","Gotham Narrow","Barlow Semi Condensed","Arial Narrow",Arial,sans-serif; font-weight:500; color:var(--ink)}
+h1,p,a{font-family:inherit; font-weight:500; margin:0}
+/* fixed 500x282 canvas, scaled to fit the window */
+#stage{
+  position:absolute; left:0; top:0; width:500px; height:282px; transform-origin:0 0; overflow:hidden; background-color:var(--bg);
+  background-image:
+    linear-gradient(115deg,var(--poly1) 0 30%,transparent 30% 100%),
+    linear-gradient(65deg,transparent 0 45%,var(--poly2) 45% 70%,transparent 70%),
+    linear-gradient(160deg,var(--poly1) 0 20%,transparent 20% 60%,var(--poly2) 60% 100%),
+    linear-gradient(25deg,transparent 0 55%,var(--poly1) 55% 80%,transparent 80%);
+  background-size:260px 190px,190px 150px,320px 230px,150px 130px;
+}
+.abs{position:absolute}
+.panel{left:100px; top:70px; width:300px; height:170px; background:var(--tile); border:3px solid color-mix(in srgb,var(--bg) 85%,transparent); background-clip:padding-box}
+.c{left:100px; width:300px; text-align:center}
+.code{top:78px; font-size:56px; line-height:60px; color:var(--blue)}
+.msg{top:140px; font-size:17px; line-height:20px}
+.sub{top:164px; font-size:11px; line-height:14px; color:color-mix(in srgb,var(--ink) 40%,var(--bg))}
+.go{left:175px; top:196px; width:150px; height:26px; display:block; border:4px solid #1aa3e8; background:var(--tile); color:#1aa3e8; font-size:15px; line-height:18px; text-align:center; text-decoration:none}
+.go:hover{background:#1aa3e8; color:#fff}
+.go:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img class="abs" src="/files/img/logo.png" alt="PetBlox" style="left:184px;top:28px;width:131px;height:32px">
+  <div class="abs panel"></div>
+  <h1 class="abs c code">404</h1>
+  <p class="abs c msg">PAGE NOT FOUND</p>
+  <p class="abs c sub">This page doesn't exist or was moved.</p>
+  <a class="abs go" href="/">GO HOME</a>
+</div>
+<script>
+const stage=document.getElementById('stage'), W=500, H=282;
+function fit(){
+  const s=Math.min(innerWidth/W, innerHeight/H);
+  stage.style.width=(innerWidth/s)+'px'; stage.style.height=(innerHeight/s)+'px';
+  stage.style.transform='scale('+s+')';
+}
+addEventListener('resize',fit); fit();
+</script>
+</body>
+</html>
